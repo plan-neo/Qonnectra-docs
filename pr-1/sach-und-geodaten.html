@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sach- und Geodaten | Qonnectra Netzdokumentation</title>
+  <meta name="description" content="Qonnectra verknüpft Sach- und Geodaten: Gewährleistungsfristen, Bohrprotokolle, Belegungspläne, Abnahmen und eingemessene Trassen am Netzobjekt. Quelloffen, für Kommunen und Stadtwerke.">
+  <meta property="og:title" content="Sach- und Geodaten | Qonnectra">
+  <meta property="og:description" content="Dokumente gehören zur Trasse: Sach- und Geodaten direkt am Netzobjekt.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#047857">
+  <link rel="canonical" href="https://qonnectra.de/sach-und-geodaten.html">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1b1b1f; --text:#3c3c43; --muted:#5c5c63; --brand:#047857; --brand-hover:#065f46; --accent:#10b981; --tint:#ecfdf5; --alt:#f6f6f7; --line:#e2e2e3; --radius:6px; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"Lora", Georgia, "Times New Roman", serif; font-size:1.0625rem; line-height:1.7; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+    img { max-width:100%; height:auto; display:block; }
+    a { color:var(--brand); text-underline-offset:3px; }
+    a:hover { color:var(--brand-hover); }
+    h1,h2,h3 { color:var(--ink); font-weight:500; line-height:1.2; margin:0 0 .6em; }
+    h1 { font-size:clamp(2.2rem,4.6vw,3.4rem); }
+    h2 { font-size:clamp(1.7rem,3vw,2.3rem); }
+    h3 { font-size:1.25rem; }
+    p { margin:0 0 1em; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:3px; border-radius:3px; }
+    .container { width:min(1120px, calc(100% - 3rem)); margin-inline:auto; }
+    section { padding:clamp(4rem,8vw,6.5rem) 0; }
+    .alt { background:var(--alt); }
+    .eyebrow { font-style:italic; color:var(--brand); display:block; margin-bottom:.7rem; }
+    .lead { font-size:1.2rem; color:var(--muted); max-width:44rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.8rem; border-radius:var(--radius); font:inherit; font-weight:600; text-decoration:none; border:1px solid transparent; transition:background-color .25s ease, transform .25s ease, box-shadow .25s ease, color .25s ease; }
+    .btn--primary { background:var(--accent); color:var(--ink); box-shadow:0 4px 14px rgba(16,185,129,.28); }
+    .btn--primary:hover { background:#34d399; color:var(--ink); transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,185,129,.35); }
+    .btn--ghost { color:var(--ink); border-color:var(--ink); background:transparent; }
+    .btn--ghost:hover { background:var(--ink); color:#fff; }
+
+    .site-header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+    .nav { display:flex; justify-content:space-between; align-items:center; height:72px; }
+    .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-weight:600; font-size:1.2rem; }
+    .brand img { width:34px; height:34px; }
+    .nav a.back { color:var(--text); text-decoration:none; font-size:.98rem; }
+    .nav a.back:hover { color:var(--brand); text-decoration:underline; }
+
+    .hero { padding:clamp(4rem,9vw,6.5rem) 0 clamp(3rem,6vw,4.5rem); }
+    .hero .container { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .hero .actions { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+    .shot { border:1px solid var(--line); border-radius:10px; box-shadow:0 16px 36px rgba(27,27,31,.12); background:#fff; padding:.5rem; transition:transform .4s ease; }
+    .shot:hover { transform:translateY(-4px); }
+    .shot img { border-radius:6px; }
+
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:4.5rem; align-items:center; }
+    .split + .split { margin-top:4.5rem; }
+    .split ul { list-style:none; margin:1.2rem 0 0; padding:0; color:var(--muted); }
+    .split li { position:relative; padding:.4rem 0 .4rem 1.7rem; }
+    .split li::before { content:""; position:absolute; left:0; top:.85rem; width:10px; height:6px; border-left:2px solid var(--brand); border-bottom:2px solid var(--brand); transform:rotate(-45deg); }
+    .split--reverse .split-text { order:2; }
+    .split figure { margin:0; border:1px solid var(--line); border-radius:10px; padding:.5rem; background:#fff; box-shadow:0 8px 24px rgba(27,27,31,.08); transition:transform .4s ease, box-shadow .4s ease; }
+    .split figure:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(27,27,31,.12); }
+    .split figure img { border-radius:6px; }
+
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; margin-top:3.5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:2rem; box-shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(27,27,31,.07); transition:transform .35s ease, box-shadow .35s ease; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(27,27,31,.12); }
+    .card .icon { width:44px; height:44px; border-radius:50%; background:var(--tint); color:var(--brand); display:grid; place-items:center; margin-bottom:1.1rem; }
+    .card .icon svg { width:22px; height:22px; }
+    .card p { color:var(--muted); font-size:.98rem; margin:0; }
+
+    .cta { background:var(--brand); color:#fff; text-align:center; padding:clamp(3.5rem,7vw,5rem) 0; }
+    .cta h2 { color:#fff; }
+    .cta p { color:#d1fae5; max-width:38rem; margin:0 auto 2rem; }
+    .cta .btn--light { background:#fff; color:var(--ink); }
+    .cta .btn--light:hover { background:var(--alt); transform:translateY(-2px); }
+
+    .site-footer { background:var(--ink); color:#b9bac3; padding:2.5rem 0; font-size:.92rem; }
+    .site-footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .site-footer a { color:#d5d6de; text-decoration:none; }
+    .site-footer a:hover { color:#fff; text-decoration:underline; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .d1 { transition-delay:.12s; } .d2 { transition-delay:.24s; }
+
+    @media (max-width:960px) {
+      .hero .container, .split { grid-template-columns:1fr; gap:2.5rem; }
+      .split--reverse .split-text { order:0; }
+      .grid-3 { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:720px) {
+      .container { width:calc(100% - 2.25rem); }
+      .grid-3 { grid-template-columns:1fr; }
+      .nav a.back { font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./" aria-label="Qonnectra, zur Startseite">
+      <img src="images/qonnectra_logo.png" alt="Qonnectra Logo" width="34" height="34">
+      Qonnectra
+    </a>
+    <a class="back" href="./#leistungen">Alle Leistungen</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titel">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Leistung · Sach- und Geodaten</span>
+        <h1 id="titel">Dokumente gehören zur Trasse</h1>
+        <p class="lead">Gewährleistungsfristen, Bohrprotokolle, Belegungspläne und Abnahmen hängen bei Qonnectra direkt am Netzobjekt. Wer eine Leitung öffnet, findet alle zugehörigen Informationen an einer Stelle.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+          <a class="btn btn--ghost" href="#details">Details ansehen</a>
+        </div>
+      </div>
+      <figure class="shot reveal d1">
+        <img src="images/view_dashboard_2.png" alt="Screenshot des Qonnectra-Dashboards mit Auswertungen zu Netzdaten" width="1200" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="details" class="alt" aria-labelledby="details-titel">
+    <div class="container">
+      <div class="split">
+        <div class="split-text reveal">
+          <span class="eyebrow">Verknüpfte Information</span>
+          <h2 id="details-titel">Ein Objekt, alle Unterlagen</h2>
+          <p>Bei Qonnectra ist jede Trasse, jeder Verteiler und jeder Hausanschluss mit seinen Sachdaten verbunden. Das spart die Suche in Ordnern und verhindert, dass Angaben aus unterschiedlichen Ständen auseinanderlaufen.</p>
+          <ul>
+            <li>Gewährleistungsfristen mit Hinweis auf auslaufende Fristen</li>
+            <li>Bohrprotokolle und Abnahmen direkt am Objekt</li>
+            <li>Belegungspläne für Verteiler und Muffen</li>
+            <li>Eingemessene Trassen als Geodaten</li>
+          </ul>
+        </div>
+        <figure class="reveal d1">
+          <img src="images/view_dashboard_2.png" alt="Qonnectra-Dashboard mit Auswertungen zu Sach- und Geodaten" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nutzen-titel">
+    <div class="container">
+      <span class="eyebrow reveal">Ihr Nutzen</span>
+      <h2 id="nutzen-titel" class="reveal">Weniger Suchen, verlässlichere Entscheidungen</h2>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Fristen im Blick</h3>
+          <p>Gewährleistungen werden am Objekt geführt, sodass Mängelrügen rechtzeitig erkannt werden.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+          <h3>Nachweise gesichert</h3>
+          <p>Bohrprotokolle und Abnahmen liegen dort, wo sie gebraucht werden, und bleiben nachvollziehbar.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M3 6l9 3 9-3M12 9v12"/></svg></div>
+          <h3>Geodaten eingebunden</h3>
+          <p>Eingemessene Trassen und Sachdaten bilden eine gemeinsame Grundlage für Planung und Betrieb.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-titel">
+    <div class="container reveal">
+      <h2 id="cta-titel">Wie gut sind Ihre Netzunterlagen heute erreichbar?</h2>
+      <p>Wir prüfen gemeinsam, welche Sach- und Geodaten Sie übernehmen können und wie der Umstieg gelingt.</p>
+      <a class="btn btn--light" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Geodock GmbH und plan[neo] GmbH · AGPL-3.0</span>
+    <span><a href="imprint/">Impressum</a> · <a href="privacy/">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+</body>
+</html>

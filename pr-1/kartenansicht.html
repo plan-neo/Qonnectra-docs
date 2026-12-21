@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartenansicht | Qonnectra Netzdokumentation</title>
+  <meta name="description" content="Browserbasierte Kartenansicht in Qonnectra: Netzauskünfte, Trassen und Verteiler direkt auf der Karte abrufen. Quelloffen, für Kommunen und Stadtwerke.">
+  <meta property="og:title" content="Kartenansicht | Qonnectra">
+  <meta property="og:description" content="Netzauskünfte und Auswertungen direkt auf der Karte.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#047857">
+  <link rel="canonical" href="https://qonnectra.de/kartenansicht.html">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1b1b1f; --text:#3c3c43; --muted:#5c5c63; --brand:#047857; --brand-hover:#065f46; --accent:#10b981; --tint:#ecfdf5; --alt:#f6f6f7; --line:#e2e2e3; --radius:6px; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"Lora", Georgia, "Times New Roman", serif; font-size:1.0625rem; line-height:1.7; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+    img { max-width:100%; height:auto; display:block; }
+    a { color:var(--brand); text-underline-offset:3px; }
+    a:hover { color:var(--brand-hover); }
+    h1,h2,h3 { color:var(--ink); font-weight:500; line-height:1.2; margin:0 0 .6em; }
+    h1 { font-size:clamp(2.2rem,4.6vw,3.4rem); }
+    h2 { font-size:clamp(1.7rem,3vw,2.3rem); }
+    h3 { font-size:1.25rem; }
+    p { margin:0 0 1em; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:3px; border-radius:3px; }
+    .container { width:min(1120px, calc(100% - 3rem)); margin-inline:auto; }
+    section { padding:clamp(4rem,8vw,6.5rem) 0; }
+    .alt { background:var(--alt); }
+    .eyebrow { font-style:italic; color:var(--brand); display:block; margin-bottom:.7rem; }
+    .lead { font-size:1.2rem; color:var(--muted); max-width:44rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.8rem; border-radius:var(--radius); font:inherit; font-weight:600; text-decoration:none; border:1px solid transparent; transition:background-color .25s ease, transform .25s ease, box-shadow .25s ease, color .25s ease; }
+    .btn--primary { background:var(--accent); color:var(--ink); box-shadow:0 4px 14px rgba(16,185,129,.28); }
+    .btn--primary:hover { background:#34d399; color:var(--ink); transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,185,129,.35); }
+    .btn--ghost { color:var(--ink); border-color:var(--ink); background:transparent; }
+    .btn--ghost:hover { background:var(--ink); color:#fff; }
+
+    .site-header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+    .nav { display:flex; justify-content:space-between; align-items:center; height:72px; }
+    .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-weight:600; font-size:1.2rem; }
+    .brand img { width:34px; height:34px; }
+    .nav a.back { color:var(--text); text-decoration:none; font-size:.98rem; }
+    .nav a.back:hover { color:var(--brand); text-decoration:underline; }
+
+    .hero { padding:clamp(4rem,9vw,6.5rem) 0 clamp(3rem,6vw,4.5rem); }
+    .hero .container { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .hero .actions { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+    .shot { border:1px solid var(--line); border-radius:10px; box-shadow:0 16px 36px rgba(27,27,31,.12); background:#fff; padding:.5rem; transition:transform .4s ease; }
+    .shot:hover { transform:translateY(-4px); }
+    .shot img { border-radius:6px; }
+
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; margin-top:3.5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:2rem; box-shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(27,27,31,.07); transition:transform .35s ease, box-shadow .35s ease; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(27,27,31,.12); }
+    .card .icon { width:44px; height:44px; border-radius:50%; background:var(--tint); color:var(--brand); display:grid; place-items:center; margin-bottom:1.1rem; }
+    .card .icon svg { width:22px; height:22px; }
+    .card p { color:var(--muted); font-size:.98rem; margin:0; }
+
+    .steps { list-style:none; margin:2.5rem 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; counter-reset:step; }
+    .steps li { border-top:2px solid var(--accent); padding-top:1.25rem; }
+    .steps strong { display:block; color:var(--brand); font-style:italic; font-weight:400; margin-bottom:.4rem; }
+    .steps p { color:var(--muted); font-size:.98rem; margin:0; }
+
+    .cta { background:var(--brand); color:#fff; text-align:center; padding:clamp(3.5rem,7vw,5rem) 0; }
+    .cta h2 { color:#fff; }
+    .cta p { color:#d1fae5; max-width:38rem; margin:0 auto 2rem; }
+    .cta .btn--light { background:#fff; color:var(--ink); }
+    .cta .btn--light:hover { background:var(--alt); transform:translateY(-2px); }
+
+    .site-footer { background:var(--ink); color:#b9bac3; padding:2.5rem 0; font-size:.92rem; }
+    .site-footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .site-footer a { color:#d5d6de; text-decoration:none; }
+    .site-footer a:hover { color:#fff; text-decoration:underline; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .d1 { transition-delay:.12s; } .d2 { transition-delay:.24s; }
+
+    @media (max-width:960px) {
+      .hero .container { grid-template-columns:1fr; gap:2.5rem; }
+      .features { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:720px) {
+      .container { width:calc(100% - 2.25rem); }
+      .features, .steps { grid-template-columns:1fr; }
+      .nav a.back { font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./" aria-label="Qonnectra, zur Startseite">
+      <img src="images/qonnectra_logo.png" alt="Qonnectra Logo" width="34" height="34">
+      Qonnectra
+    </a>
+    <a class="back" href="./#leistungen">Alle Leistungen</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titel">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Leistung · Kartenansicht</span>
+        <h1 id="titel">Netzauskünfte direkt auf der Karte</h1>
+        <p class="lead">Wo verläuft die Trasse, welcher Verteiler versorgt diesen Straßenzug, wo liegt der nächste Hausanschluss? Qonnectra beantwortet diese Fragen im Browser, ohne Installation und ohne Umweg über Pläne in Aktenordnern.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+          <a class="btn btn--ghost" href="#funktionen">Funktionen ansehen</a>
+        </div>
+      </div>
+      <figure class="shot reveal d1">
+        <img src="images/view_map_2.png" alt="Screenshot der Qonnectra-Kartenansicht mit Netzknoten, Trassen und Gebäuden" width="1200" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="funktionen" class="alt" aria-labelledby="funktionen-titel">
+    <div class="container">
+      <span class="eyebrow reveal">Funktionen</span>
+      <h2 id="funktionen-titel" class="reveal">Alles Wichtige auf einen Blick</h2>
+      <div class="features">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M3 6l9 3 9-3M12 9v12"/></svg></div>
+          <h3>Ebenen ein- und ausblenden</h3>
+          <p>Adressen, Netzknoten, Trassen, Rohre und Gebiete lassen sich einzeln steuern und in der Transparenz anpassen.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <h3>Suche nach Adresse</h3>
+          <p>Eine Adresse eingeben und sofort sehen, welche Leitungen und Anschlüsse dort liegen.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg></div>
+          <h3>Objektabfrage per Klick</h3>
+          <p>Ein Klick auf einen Netzknoten, eine Trasse oder einen Verteiler zeigt die zugehörigen Sachdaten.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ablauf-titel">
+    <div class="container">
+      <span class="eyebrow reveal">Ablauf</span>
+      <h2 id="ablauf-titel" class="reveal">So finden Sie eine Netzauskunft</h2>
+      <ol class="steps">
+        <li class="reveal">
+          <strong>1. Gebiet wählen</strong>
+          <p>Öffnen Sie den Projektbereich. Die Karte zeigt sofort den Bestand, zum Beispiel ein Gemeindegebiet.</p>
+        </li>
+        <li class="reveal d1">
+          <strong>2. Objekt suchen oder anklicken</strong>
+          <p>Suchen Sie nach einer Adresse oder klicken Sie direkt auf die Leitung oder den Knoten.</p>
+        </li>
+        <li class="reveal d2">
+          <strong>3. Auskunft nutzen</strong>
+          <p>Sachdaten, Verknüpfungen und Dokumente stehen am Objekt. Sie können die Auskunft für Planung und Abstimmung weitergeben.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-titel">
+    <div class="container reveal">
+      <h2 id="cta-titel">Möchten Sie die Kartenansicht in Ihrer Kommune nutzen?</h2>
+      <p>Wir zeigen Ihnen gern, wie sich Ihr Bestand übernehmen und auf der Karte darstellen lässt.</p>
+      <a class="btn btn--light" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Geodock GmbH und plan[neo] GmbH · AGPL-3.0</span>
+    <span><a href="imprint/">Impressum</a> · <a href="privacy/">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+</body>
+</html>
