@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netzmonitoring | Qonnectra Netzdokumentation</title>
+  <meta name="description" content="Netzmonitoring mit Qonnectra: Belegung, Zustand und Faserverfolgung im Blick, dazu das Netzschema für Verbindungen und Abhängigkeiten. Quelloffen, für Kommunen und Stadtwerke.">
+  <meta property="og:title" content="Netzmonitoring | Qonnectra">
+  <meta property="og:description" content="Belegung, Zustand und Faserverfolgung im Überblick.">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#047857">
+  <link rel="canonical" href="https://qonnectra.de/netzmonitoring.html">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1b1b1f; --text:#3c3c43; --muted:#5c5c63; --brand:#047857; --brand-hover:#065f46; --accent:#10b981; --tint:#ecfdf5; --alt:#f6f6f7; --line:#e2e2e3; --radius:6px; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"Lora", Georgia, "Times New Roman", serif; font-size:1.0625rem; line-height:1.7; color:var(--text); background:#fff; -webkit-font-smoothing:antialiased; }
+    img { max-width:100%; height:auto; display:block; }
+    a { color:var(--brand); text-underline-offset:3px; }
+    a:hover { color:var(--brand-hover); }
+    h1,h2,h3 { color:var(--ink); font-weight:500; line-height:1.2; margin:0 0 .6em; }
+    h1 { font-size:clamp(2.2rem,4.6vw,3.4rem); }
+    h2 { font-size:clamp(1.7rem,3vw,2.3rem); }
+    h3 { font-size:1.25rem; }
+    p { margin:0 0 1em; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:3px; border-radius:3px; }
+    .container { width:min(1120px, calc(100% - 3rem)); margin-inline:auto; }
+    section { padding:clamp(4rem,8vw,6.5rem) 0; }
+    .alt { background:var(--alt); }
+    .eyebrow { font-style:italic; color:var(--brand); display:block; margin-bottom:.7rem; }
+    .lead { font-size:1.2rem; color:var(--muted); max-width:44rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:.9rem 1.8rem; border-radius:var(--radius); font:inherit; font-weight:600; text-decoration:none; border:1px solid transparent; transition:background-color .25s ease, transform .25s ease, box-shadow .25s ease, color .25s ease; }
+    .btn--primary { background:var(--accent); color:var(--ink); box-shadow:0 4px 14px rgba(16,185,129,.28); }
+    .btn--primary:hover { background:#34d399; color:var(--ink); transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,185,129,.35); }
+    .btn--ghost { color:var(--ink); border-color:var(--ink); background:transparent; }
+    .btn--ghost:hover { background:var(--ink); color:#fff; }
+
+    .site-header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+    .nav { display:flex; justify-content:space-between; align-items:center; height:72px; }
+    .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-weight:600; font-size:1.2rem; }
+    .brand img { width:34px; height:34px; }
+    .nav a.back { color:var(--text); text-decoration:none; font-size:.98rem; }
+    .nav a.back:hover { color:var(--brand); text-decoration:underline; }
+
+    .hero { padding:clamp(4rem,9vw,6.5rem) 0 clamp(3rem,6vw,4.5rem); }
+    .hero .container { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .hero .actions { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+    .shot { border:1px solid var(--line); border-radius:10px; box-shadow:0 16px 36px rgba(27,27,31,.12); background:#fff; padding:.5rem; transition:transform .4s ease; }
+    .shot:hover { transform:translateY(-4px); }
+    .shot img { border-radius:6px; }
+
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:3.5rem; }
+    .pair figure { margin:0; border:1px solid var(--line); border-radius:10px; padding:.5rem; background:#fff; box-shadow:0 8px 24px rgba(27,27,31,.08); transition:transform .4s ease, box-shadow .4s ease; }
+    .pair figure:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(27,27,31,.12); }
+    .pair figure img { border-radius:6px; }
+    .pair figcaption { font-style:italic; color:var(--muted); font-size:.95rem; padding:.8rem .4rem .3rem; }
+
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; margin-top:3.5rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:2rem; box-shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(27,27,31,.07); transition:transform .35s ease, box-shadow .35s ease; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(27,27,31,.12); }
+    .card .icon { width:44px; height:44px; border-radius:50%; background:var(--tint); color:var(--brand); display:grid; place-items:center; margin-bottom:1.1rem; }
+    .card .icon svg { width:22px; height:22px; }
+    .card p { color:var(--muted); font-size:.98rem; margin:0; }
+
+    .cta { background:var(--brand); color:#fff; text-align:center; padding:clamp(3.5rem,7vw,5rem) 0; }
+    .cta h2 { color:#fff; }
+    .cta p { color:#d1fae5; max-width:38rem; margin:0 auto 2rem; }
+    .cta .btn--light { background:#fff; color:var(--ink); }
+    .cta .btn--light:hover { background:var(--alt); transform:translateY(-2px); }
+
+    .site-footer { background:var(--ink); color:#b9bac3; padding:2.5rem 0; font-size:.92rem; }
+    .site-footer .container { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    .site-footer a { color:#d5d6de; text-decoration:none; }
+    .site-footer a:hover { color:#fff; text-decoration:underline; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .d1 { transition-delay:.12s; } .d2 { transition-delay:.24s; }
+
+    @media (max-width:960px) {
+      .hero .container { grid-template-columns:1fr; gap:2.5rem; }
+      .grid-3 { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:720px) {
+      .container { width:calc(100% - 2.25rem); }
+      .pair, .grid-3 { grid-template-columns:1fr; }
+      .nav a.back { font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="./" aria-label="Qonnectra, zur Startseite">
+      <img src="images/qonnectra_logo.png" alt="Qonnectra Logo" width="34" height="34">
+      Qonnectra
+    </a>
+    <a class="back" href="./#leistungen">Alle Leistungen</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titel">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Leistung · Netzmonitoring</span>
+        <h1 id="titel">Belegung und Zustand des Netzes im Blick</h1>
+        <p class="lead">Qonnectra zeigt, wie das Netz belegt ist, wo Abweichungen zwischen Plan und Ausführung entstehen und welche Verbindungen von einem Knoten abhängen. Die Auswertung ist für Netzbetreiber und Verwaltung gleichermaßen gedacht.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+          <a class="btn btn--ghost" href="#werkzeuge">Werkzeuge ansehen</a>
+        </div>
+      </div>
+      <figure class="shot reveal d1">
+        <img src="images/view_faserverfolgung.png" alt="Screenshot der Faserverfolgung in Qonnectra mit Verlauf einzelner Fasern" width="1200" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="werkzeuge" class="alt" aria-labelledby="werkzeuge-titel">
+    <div class="container">
+      <span class="eyebrow reveal">Werkzeuge</span>
+      <h2 id="werkzeuge-titel" class="reveal">Vom Verteiler bis zum Anschluss nachvollziehbar</h2>
+      <div class="pair">
+        <figure class="reveal">
+          <img src="images/view_faserverfolgung.png" alt="Faserverfolgung in Qonnectra" width="1200" height="800" loading="lazy">
+          <figcaption>Faserverfolgung: Welche Faser führt wohin?</figcaption>
+        </figure>
+        <figure class="reveal d1">
+          <img src="images/view_netzschema.png" alt="Netzschema in Qonnectra mit schematischer Darstellung der Verbindungen" width="1200" height="800" loading="lazy">
+          <figcaption>Netzschema: Verbindungen und Abhängigkeiten auf einen Blick</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nutzen-titel">
+    <div class="container">
+      <span class="eyebrow reveal">Ihr Nutzen</span>
+      <h2 id="nutzen-titel" class="reveal">Probleme erkennen, bevor sie auffallen</h2>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Belegung im Überblick</h3>
+          <p>Freie und belegte Fasern pro Trasse und Verteiler sind auf einen Blick sichtbar.</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg></div>
+          <h3>Abhängigkeiten sichtbar</h3>
+          <p>Das Netzschema zeigt, welche Anschlüsse von einem Knoten abhängen. Das hilft bei Störungen und Planungen.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Abweichungen früh erkennen</h3>
+          <p>Der Vergleich von Plan und Ausführung zeigt Unterschiede, bevor sie in der Abnahme auffallen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-titel">
+    <div class="container reveal">
+      <h2 id="cta-titel">Ihr Netz verdient einen verlässlichen Überblick</h2>
+      <p>Sprechen Sie mit uns darüber, welche Auswertungen für Ihre Kommune oder Ihr Unternehmen sinnvoll sind.</p>
+      <a class="btn btn--light" href="./#kontakt">Jetzt Kontakt aufnehmen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© 2026 Geodock GmbH und plan[neo] GmbH · AGPL-3.0</span>
+    <span><a href="imprint/">Impressum</a> · <a href="privacy/">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+</body>
+</html>
