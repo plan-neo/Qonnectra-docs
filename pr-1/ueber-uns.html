@@ -171,7 +171,8 @@
     html[data-theme="dark"] { color-scheme:dark; --ink:#f1f1f4; --text:#d3d4da; --muted:#a6a7b0; --brand:#34d399; --brand-hover:#6ee7b7; --tint:#10241d; --paper:#131316; --alt:#1b1b20; --line:#35353d; }
     html[data-theme="dark"] body { background:var(--paper); }
     html[data-theme="dark"] .site-header { background:rgba(19,19,22,.95); }
-    html[data-theme="dark"] .card, html[data-theme="dark"] .shot, html[data-theme="dark"] figure, html[data-theme="dark"] .timeline li::before { background:var(--paper); }
+    html[data-theme="dark"] .card, html[data-theme="dark"] .shot, html[data-theme="dark"] figure { background:#1f1f25; }
+    html[data-theme="dark"] .timeline li::before { background:var(--paper); }
     html[data-theme="dark"] .btn--primary, html[data-theme="dark"] .btn--primary:hover { color:#0b0b0d; }
     html[data-theme="dark"] .btn--ghost:hover { color:#131316; }
     html[data-theme="dark"] .skip-link { color:#131316; }
@@ -185,7 +186,7 @@
     html[data-theme="dark"] .nav-search input::placeholder { color:var(--c-muted); }
   </style>
   <script>
-    try { var t = localStorage.getItem('qonnectra-theme'); document.documentElement.setAttribute('data-theme', t ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
+    try { var t = localStorage.getItem('vitepress-theme-appearance') || localStorage.getItem('qonnectra-theme'); if (t !== 'dark' && t !== 'light') t = null; document.documentElement.setAttribute('data-theme', t ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) {}
   </script>
 </head>
 <body>
@@ -306,13 +307,14 @@
 (function () {
   var root = document.documentElement, box = document.getElementById('darkmode');
   var gespeichert = null;
-  try { gespeichert = localStorage.getItem('qonnectra-theme'); } catch (e) {}
+  try { gespeichert = localStorage.getItem('vitepress-theme-appearance') || localStorage.getItem('qonnectra-theme'); } catch (e) {}
+  if (gespeichert !== 'dark' && gespeichert !== 'light') gespeichert = null;
   var dunkel = gespeichert ? gespeichert === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   function setze(d) { root.setAttribute('data-theme', d ? 'dark' : 'light'); box.checked = d; }
   setze(dunkel);
   box.addEventListener('change', function () {
     setze(box.checked);
-    try { localStorage.setItem('qonnectra-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
+    try { localStorage.setItem('qonnectra-theme', box.checked ? 'dark' : 'light'); localStorage.setItem('vitepress-theme-appearance', box.checked ? 'dark' : 'light'); } catch (e) {}
   });
 
   var form = document.getElementById('seitensuche'), feld = document.getElementById('suchfeld');
