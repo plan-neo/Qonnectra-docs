@@ -121,7 +121,6 @@
     main#inhalt > #kontakt { order: 6; }
     main#inhalt > #umstieg { order: 7; }
     main#inhalt > section[aria-label="Eckdaten der Software"] { order: 8; }
-    main#inhalt > #faq { order: 9; }
     main#inhalt > .cta-band { order: 10; }
 
     /* Vertrauensleiste */
@@ -170,16 +169,6 @@
     .numbers > div:first-child { border-left: 0; }
 
     /* FAQ */
-    .faq-wrap { max-width: 820px; margin-inline: auto; }
-    .faq-item { border-bottom: 1px solid var(--c-line); }
-    .faq-item:first-child { border-top: 1px solid var(--c-line); }
-    .faq-item summary { list-style: none; cursor: pointer; padding: 1.4rem 3rem 1.4rem 0; position: relative; font-size: 1.12rem; color: var(--c-ink); font-weight: 500; transition: color .25s ease; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); font-size: 1.6rem; font-weight: 300; color: var(--c-brand); transition: transform .3s ease; }
-    .faq-item summary:hover { color: var(--c-brand); }
-    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-    .faq-item .answer { padding: 0 2rem 1.5rem 0; color: var(--c-muted); }
-    .faq-item .answer p:last-child { margin-bottom: 0; }
 
     /* Blog */
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
@@ -359,6 +348,12 @@
     html[data-theme="dark"] .theme-track { background: #55555e; }
     html[data-theme="dark"] .theme-switch input:checked + .theme-track { background: var(--c-accent); }
     html[data-theme="dark"] .nav-search input::placeholder { color: var(--c-muted); }
+    /* Rubriken: Abschnittsüberschriften hervorheben */
+    .eyebrow.rubric { display: inline-block; font-style: normal; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: #fff; background: var(--c-brand); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1rem; }
+    .eyebrow.rubric + h2 { font-weight: 600; position: relative; padding-bottom: .9rem; margin-bottom: 1.1rem; }
+    .eyebrow.rubric + h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: var(--c-accent); }
+    html[data-theme="dark"] .eyebrow.rubric { color: #0b0b0d; }
+    .section-head--center .eyebrow.rubric + h2::after { left: 50%; transform: translateX(-50%); }
   </style>
 </head>
 <body>
@@ -378,10 +373,9 @@
       <ul class="nav-links" id="menue">
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#preise">Preise</a></li>
+        <li><a href="support.html">Support</a></li>
         <li><a href="#ueber-uns">Über uns</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="manual/">Handbuch</a></li>
         <li class="nav-tools">
           <form class="nav-search" role="search" id="seitensuche">
             <label class="sr-only" for="suchfeld">Auf dieser Seite suchen</label>
@@ -423,7 +417,7 @@
   <section id="ueber-uns" aria-labelledby="ueber-titel">
     <div class="container about-grid">
       <div class="reveal">
-        <span class="eyebrow">Über uns</span>
+        <span class="eyebrow rubric">Über uns</span>
         <h2 id="ueber-titel">Entstanden aus Bedarf</h2>
         <p>Der Breitbandzweckverband der Ämter Dänischenhagen, Dänischer Wohld und Hüttener Berge muss sein Glasfasernetz digital erfassen. Die Daten dazu liegen in zwei Planungsbüros, einem Baubüro und bei Tiefbauern. Eine Software, die Netzbetreiber frei nutzen können, gab es dafür nicht. Der Anspruch: Langfristig und nachhaltig, schnell und einfach, unabhängig und datenautonom. Gemeinsam mit dem Planungsbüro plan[neo] GmbH aus Kiel entstand die Idee einer offenen Lösung.</p>
         <p>Die Entwicklung erfolgte zusammen mit dem Geo-Software-Spezialisten Geodock GmbH aus Flensburg. Finanziell unterstützt wurde die Entwicklung aus dem Landesprogramm Offene Innovation der Staatskanzlei Schleswig-Holstein, begleitet vom DigitalHub.SH.</p>
@@ -458,7 +452,7 @@
   <section id="leistungen" class="section--alt" aria-labelledby="leistungen-titel">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Leistungen</span>
+        <span class="eyebrow rubric">Leistungen</span>
         <h2 id="leistungen-titel">Alles, was ein dokumentiertes Netz braucht</h2>
         <p class="lead">Lagegenaue Geodaten in allen Netzebenen und Sachdaten zu allen Geodaten liegen in einer Anwendung. Sie sind im Browser nutzbar, für Netzbetreiber und Verwaltung gleichermaßen.</p>
       </div>
@@ -549,7 +543,7 @@
   <section class="section--alt" id="leistungsumfang" aria-labelledby="umfang-titel">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Leistungsumfang</span>
+        <span class="eyebrow rubric">Leistungsumfang</span>
         <h2 id="umfang-titel">Von der Verwaltung bis zum Bauauftrag</h2>
         <p class="lead">Qonnectra deckt den gesamten Lebenszyklus eines Netzes ab, vom Managen und Berichten bis zum Betreiben und Informieren.</p>
       </div>
@@ -653,41 +647,6 @@
   </section>
 
   <!-- 4. FAQ -->
-  <section id="faq" aria-labelledby="faq-titel">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
-        <span class="eyebrow">Häufige Fragen</span>
-        <h2 id="faq-titel">Gut zu wissen</h2>
-        <p class="lead">Antworten zu Lizenz, Betrieb und Einsatz in Kommunen und Stadtwerken.</p>
-      </div>
-      <div class="faq-wrap reveal">
-        <details class="faq-item" open>
-          <summary>Was kostet Qonnectra?</summary>
-          <div class="answer"><p>Die Software ist quelloffen und lizenzfrei nutzbar. Es fallen keine Lizenzgebühren an. Kosten entstehen nur für Support, Betrieb, Installation oder Schulungen, wenn Sie diese Leistungen in Anspruch nehmen. Die Übersicht finden Sie unter Preise.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Unter welcher Lizenz steht die Software?</summary>
-          <div class="answer"><p>Qonnectra steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Den Quellcode finden Sie öffentlich auf GitHub.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Wo werden die Daten gespeichert?</summary>
-          <div class="answer"><p>Qonnectra läuft auf Systemen, die Ihre Kommune oder Ihr Versorgungsunternehmen bestimmt. Auf Wunsch betreiben wir die Software in einem deutschen Rechenzentrum auf einem dedizierten Server.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Welche Technik steckt dahinter?</summary>
-          <div class="answer"><p>Qonnectra setzt auf QGIS, QGIS Server, Django, PostgreSQL und Docker. Alle Komponenten sind offene Standards.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Können auch andere Netzarten erfasst werden?</summary>
-          <div class="answer"><p>Heute deckt Qonnectra die Netzinfrastruktur von Glasfasernetzen umfassend ab. Die Erweiterung auf Gas-, Wasser- und Stromnetze ist als langfristiges Ziel geplant.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Wie kann ich mich in der Community einbringen?</summary>
-          <div class="answer"><p>Sie können Funktionen vorschlagen, Fehler melden, die Dokumentation verbessern oder neue Erweiterungen gemeinsam finanzieren. Schreiben Sie an <a href="mailto:community@qonnectra.de">community@qonnectra.de</a>.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
 
   <!-- Umstieg (zuvor im Blog-Abschnitt) -->
   <section id="umstieg" class="section--alt" aria-label="Umstieg">
@@ -709,7 +668,7 @@
   <section id="kontakt" aria-labelledby="kontakt-titel">
     <div class="container contact-grid">
       <div class="contact-info reveal">
-        <span class="eyebrow">Kontakt</span>
+        <span class="eyebrow rubric">Kontakt</span>
         <h2 id="kontakt-titel">Sprechen wir über Ihr Netz</h2>
         <p class="lead">Ob Einführung, Betrieb oder Mitarbeit in der Community: Schreiben Sie uns. Wir melden uns zeitnah zurück.</p>
         <dl>
@@ -749,7 +708,7 @@
   <section id="preise" class="section--alt" aria-labelledby="preise-titel">
     <div class="container">
       <div class="section-head section-head--center reveal">
-        <span class="eyebrow">Preise</span>
+        <span class="eyebrow rubric">Preise</span>
         <h2 id="preise-titel">Die Software ist kostenlos. Sie wählen die Unterstützung.</h2>
         <p class="lead">Alle Preise verstehen sich netto zuzüglich der gesetzlichen Mehrwertsteuer. Wählen Sie, was Ihre Kommune oder Ihr Unternehmen braucht.</p>
       </div>
@@ -955,10 +914,9 @@
         <ul>
           <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#preise">Preise</a></li>
+          <li><a href="support.html">Support</a></li>
           <li><a href="#ueber-uns">Über uns</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="manual/">Handbuch</a></li>
         </ul>
       </nav>
       <div>
