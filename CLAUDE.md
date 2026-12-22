@@ -67,7 +67,8 @@ strands:
 
 - **Website**: the static pages of qonnectra.de – `public/index.html`,
   `public/kartenansicht.html`, `public/sach-und-geodaten.html`,
-  `public/netzmonitoring.html` (inline CSS and JS, no build step). VitePress
+  `public/netzmonitoring.html`, `public/support.html` (inline CSS and JS, no
+  build step). VitePress
   copies them into the build as they are, so the start page is not a VitePress
   page: links into it from the theme carry `target: '_self'`, and links inside
   it stay relative (`manual/`, `imprint/`, `images/…`) so that they hold under
