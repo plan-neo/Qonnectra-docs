@@ -966,10 +966,10 @@
     var links = Array.prototype.slice.call(document.querySelectorAll('#menue a[href^="#"]'));
     var ziele = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
     function markiere() {
-      var linie = 120, aktiv = -1;
+      var grenze = 120, aktiv = -1;
       // Der Abschnitt, der zuletzt über die Linie gerollt ist, gilt bis zum nächsten Ziel.
       var oben = -Infinity;
-      ziele.forEach(function (z, i) { if (z) { var t = z.getBoundingClientRect().top; if (t <= linie && t > oben) { oben = t; aktiv = i; } } });
+      ziele.forEach(function (z, i) { if (z) { var t = z.getBoundingClientRect().top; if (t <= grenze && t > oben) { oben = t; aktiv = i; } } });
       links.forEach(function (l, i) { if (i === aktiv) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
     }
     window.addEventListener('scroll', markiere, { passive: true });
