@@ -271,7 +271,7 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 720px) {
-      .nav-toggle { display: block; }
+      .nav-toggle { display: block; order: 2; }
       .nav-links { position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--c-line); padding: .5rem 1.5rem 1.25rem; transform: translateY(-120%); transition: transform .35s ease; visibility: hidden; }
       .nav-links.is-open { transform: translateY(0); visibility: visible; }
       .nav-links li a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--c-line); }
@@ -349,6 +349,10 @@
     .eyebrow.rubric + h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: var(--c-accent); }
     html[data-theme="dark"] .eyebrow.rubric { color: #0b0b0d; }
     .section-head--center .eyebrow.rubric + h2::after { left: 50%; transform: translateX(-50%); }
+    /* Aktueller Menüpunkt */
+    .nav-links a[aria-current] { color: var(--c-brand); font-weight: 600; }
+    .nav-links a[aria-current]::after { width: 100%; height: 2px; }
+    @media (max-width: 720px) { .nav-links a[aria-current]::after { display: none; } }
   </style>
 </head>
 <body>
@@ -957,6 +961,21 @@
     window.location.href = `mailto:community@qonnectra.de?subject=${encodeURIComponent('Anfrage über qonnectra.de')}&body=${encodeURIComponent(body)}`;
     status.textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage.';
   });
+  // Menüpunkt des sichtbaren Abschnitts hervorheben
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#menue a[href^="#"]'));
+    var ziele = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function markiere() {
+      var grenze = 120, aktiv = -1;
+      // Der Abschnitt, der zuletzt über die Linie gerollt ist, gilt bis zum nächsten Ziel.
+      var oben = -Infinity;
+      ziele.forEach(function (z, i) { if (z) { var t = z.getBoundingClientRect().top; if (t <= grenze && t > oben) { oben = t; aktiv = i; } } });
+      links.forEach(function (l, i) { if (i === aktiv) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', markiere, { passive: true });
+    window.addEventListener('resize', markiere);
+    markiere();
+  })();
 </script>
 <script>
 (function () {
