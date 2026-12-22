@@ -114,12 +114,19 @@ export default defineConfig({
   // Theme configuration
   themeConfig: {
     logo: '/images/qonnectra_logo.png',
+    // The start page is not a VitePress page: public/index.html and its three
+    // sub pages are the static website of qonnectra.de, copied into the build
+    // as they are. The client-side router of VitePress knows nothing about
+    // them and would render its 404 page on a click, so every link into the
+    // website carries target "_self" - the router leaves those to the browser.
+    // The logo link is the one the theme does not prefix with the base path.
+    logoLink: { link: withBase(''), target: '_self' },
     // Site navigation
     nav: [
-      { text: 'Startseite', link: '/' },
-      { text: 'Dienstleistungen', link: '/services/'},
+      { text: 'Startseite', link: '/', target: '_self' },
+      { text: 'Leistungen', link: '/#leistungen', target: '_self' },
       { text: 'Handbuch', link: '/manual/' },
-      { text: 'Kontakt', link: '/contact/' }
+      { text: 'Kontakt', link: '/#kontakt', target: '_self' }
     ],
 
     // Sidebar navigation - auto-generated from file structure
@@ -136,7 +143,7 @@ export default defineConfig({
     // Footer
     footer: {
       message: [
-        `<a href="${withBase('imprint')}">Impressum</a> · <a href="${withBase('privacy')}">Datenschutz</a> · <a href="${withBase('contact')}">Kontakt</a>`,
+        `<a href="${withBase('imprint')}">Impressum</a> · <a href="${withBase('privacy')}">Datenschutz</a> · <a href="${withBase('#kontakt')}" target="_self">Kontakt</a>`,
         '', // leere Zeile
         'Open-Source-Software für kommunale Netzdokumentation. Lizenziert unter AGPL-3.0.'
       ].join('<br>'),

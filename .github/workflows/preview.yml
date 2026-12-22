@@ -103,7 +103,8 @@ jobs:
           script: |
             const previewId = process.env.PREVIEW_ID;
             const prNumber = context.payload.pull_request.number;
-            const previewUrl = `https://geodock-gmbh.github.io/Qonnectra-docs/${previewId}/`;
+            // Pages serves the repository of whoever runs this, the fork included.
+            const previewUrl = `https://${context.repo.owner.toLowerCase()}.github.io/${context.repo.repo}/${previewId}/`;
             const commentBody = `🚀 **Preview deployed!**\n\n📖 Documentation preview: ${previewUrl}\n\n⚠️ **Note**: To enable PR previews, you need to configure GitHub Pages to serve from the \`gh-pages-preview\` branch in Repository Settings → Pages.\n\nThis preview will be updated automatically when you push new commits.`;
             
             // Find existing preview comment

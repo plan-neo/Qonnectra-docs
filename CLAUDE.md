@@ -65,7 +65,15 @@ VitePress site for **Qonnectra** (open-source network documentation for
 municipal infrastructure, Geodock GmbH & plan[neo] GmbH, AGPL-3.0). Two content
 strands:
 
-- **Landing page**: `index.md`, `services/`, `contact/`, `imprint/`, `privacy/`
+- **Website**: the static pages of qonnectra.de – `public/index.html`,
+  `public/kartenansicht.html`, `public/sach-und-geodaten.html`,
+  `public/netzmonitoring.html`, `public/support.html`, `public/ueber-uns.html`, `public/bedarf.html`
+  (inline CSS and JS, no
+  build step). VitePress
+  copies them into the build as they are, so the start page is not a VitePress
+  page: links into it from the theme carry `target: '_self'`, and links inside
+  it stay relative (`manual/`, `imprint/`, `images/…`) so that they hold under
+  every base path. `imprint/` and `privacy/` stay Markdown pages.
 - **Manual**: `manual/` – the focus of ongoing work
 
 The manual is split into three parts (target audiences see `manual/index.md`):
