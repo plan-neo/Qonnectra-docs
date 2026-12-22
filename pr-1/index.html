@@ -118,7 +118,6 @@
     main#inhalt > #leistungsumfang { order: 2; }
     main#inhalt > section[aria-labelledby="unterstuetzung-titel"] { order: 3; }
     main#inhalt > #preise { order: 4; }
-    main#inhalt > #ueber-uns { order: 5; }
     main#inhalt > #kontakt { order: 6; }
     main#inhalt > #umstieg { order: 7; }
     main#inhalt > section[aria-label="Eckdaten der Software"] { order: 8; }
@@ -132,13 +131,6 @@
     .trust-items li { color: var(--c-ink); font-size: 1.02rem; font-weight: 500; letter-spacing: .01em; }
 
     /* Über uns */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--c-line); }
-    .timeline li { position: relative; padding: 0 0 2.25rem 2rem; }
-    .timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 2px solid var(--c-brand); }
-    .timeline time { font-style: italic; color: var(--c-brand); display: block; margin-bottom: .2rem; }
-    .timeline h3 { font-size: 1.12rem; margin-bottom: .3rem; }
-    .timeline p { margin: 0; color: var(--c-muted); font-size: .98rem; }
 
     /* Leistungen */
     .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; padding: 3.5rem 0; border-top: 1px solid var(--c-line); }
@@ -347,7 +339,7 @@
     html[data-theme="dark"] .btn--primary, html[data-theme="dark"] .btn--primary:hover { color: #0b0b0d; }
     html[data-theme="dark"] .btn--ghost:hover { color: #131316; }
     html[data-theme="dark"] .skip-link { color: #131316; }
-    html[data-theme="dark"] .feature-shot, html[data-theme="dark"] .hero-visual, html[data-theme="dark"] .timeline li::before { background: var(--c-paper); }
+    html[data-theme="dark"] .feature-shot, html[data-theme="dark"] .hero-visual { background: var(--c-paper); }
     html[data-theme="dark"] .theme-track { background: #55555e; }
     html[data-theme="dark"] .theme-switch input:checked + .theme-track { background: var(--c-accent); }
     html[data-theme="dark"] .nav-search input::placeholder { color: var(--c-muted); }
@@ -377,7 +369,7 @@
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#preise">Preise</a></li>
         <li><a href="support.html">Support</a></li>
-        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="ueber-uns.html">Über uns</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li class="nav-tools">
           <form class="nav-search" role="search" id="seitensuche">
@@ -413,41 +405,6 @@
         <strong>AGPL-3.0 · Eigenes Hosting</strong>
         <p>Daten bleiben im Besitz der Kommune. Betrieb per Docker, Komponenten: QGIS, Django, PostgreSQL.</p>
       </aside>
-    </div>
-  </section>
-
-  <!-- 2. ÜBER UNS -->
-  <section id="ueber-uns" aria-labelledby="ueber-titel">
-    <div class="container about-grid">
-      <div class="reveal">
-        <span class="eyebrow rubric">Über uns</span>
-        <h2 id="ueber-titel">Entstanden aus Bedarf</h2>
-        <p>Der Breitbandzweckverband der Ämter Dänischenhagen, Dänischer Wohld und Hüttener Berge muss sein Glasfasernetz digital erfassen. Die Daten dazu liegen in zwei Planungsbüros, einem Baubüro und bei Tiefbauern. Eine Software, die Netzbetreiber frei nutzen können, gab es dafür nicht. Der Anspruch: Langfristig und nachhaltig, schnell und einfach, unabhängig und datenautonom. Gemeinsam mit dem Planungsbüro plan[neo] GmbH aus Kiel entstand die Idee einer offenen Lösung.</p>
-        <p>Die Entwicklung erfolgte zusammen mit dem Geo-Software-Spezialisten Geodock GmbH aus Flensburg. Finanziell unterstützt wurde die Entwicklung aus dem Landesprogramm Offene Innovation der Staatskanzlei Schleswig-Holstein, begleitet vom DigitalHub.SH.</p>
-        <p>Unser Ziel: Verwaltungen und Netzbetreiber sollen ihre Infrastruktur selbst im Griff haben, unabhängig von einzelnen Softwareanbietern.</p>
-      </div>
-      <ol class="timeline reveal reveal-delay-1" aria-label="Projektverlauf">
-        <li>
-          <time>Ausgangslage</time>
-          <h3>Bedarf im Breitbandausbau</h3>
-          <p>Der Zweckverband braucht eine digitale Dokumentation seines Glasfasernetzes.</p>
-        </li>
-        <li>
-          <time>Entwicklung</time>
-          <h3>Förderung und Partnerschaft</h3>
-          <p>Förderung aus dem Landesprogramm Offene Innovation, Entwicklung mit Geodock GmbH.</p>
-        </li>
-        <li>
-          <time>Heute</time>
-          <h3>Produktiv im Glasfasernetz</h3>
-          <p>Qonnectra dokumentiert Verteiler, Trassen, Rohrverbände und Hausanschlüsse.</p>
-        </li>
-        <li>
-          <time>Ausblick</time>
-          <h3>Gesamte kommunale Netzstruktur</h3>
-          <p>Gas, Wasser und Strom sollen später digital erfassbar werden.</p>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -921,7 +878,7 @@
           <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#preise">Preise</a></li>
           <li><a href="support.html">Support</a></li>
-          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="ueber-uns.html">Über uns</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
