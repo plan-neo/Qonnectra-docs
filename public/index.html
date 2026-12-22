@@ -343,6 +343,17 @@
     html[data-theme="dark"] .theme-track { background: #55555e; }
     html[data-theme="dark"] .theme-switch input:checked + .theme-track { background: var(--c-accent); }
     html[data-theme="dark"] .nav-search input::placeholder { color: var(--c-muted); }
+    html[data-theme="dark"] { --c-card: #1f1f25; }
+    html[data-theme="dark"] .card, html[data-theme="dark"] .plan, html[data-theme="dark"] .compare, html[data-theme="dark"] .migrate, html[data-theme="dark"] form.contact-form, html[data-theme="dark"] .post { background: var(--c-card); }
+    html[data-theme="dark"] .feature-shot { background: var(--c-card); }
+    html[data-theme="dark"] .compare thead th { background: #2c2c34; color: #f1f1f4; }
+    html[data-theme="dark"] .compare tbody tr:hover { background: #26262d; }
+    html[data-theme="dark"] .plan-badge { color: #0b0b0d; }
+    html[data-theme="dark"] .field input, html[data-theme="dark"] .field textarea { background: var(--c-paper); border-color: #4a4a53; }
+    html[data-theme="dark"] .cta-band { background: #065f46; }
+    html[data-theme="dark"] .btn--light, html[data-theme="dark"] .btn--light:hover { color: #1b1b1f; }
+    html[data-theme="dark"] .site-footer { background: #0b0b0d; }
+    @media (max-width: 720px) { html[data-theme="dark"] .nav-links { background: var(--c-paper); } }
     /* Rubriken: Abschnittsüberschriften hervorheben */
     .eyebrow.rubric { display: inline-block; font-style: normal; font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: #fff; background: var(--c-brand); padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1rem; }
     .eyebrow.rubric + h2 { font-weight: 600; position: relative; padding-bottom: .9rem; margin-bottom: 1.1rem; }
@@ -981,13 +992,14 @@
 (function () {
   var root = document.documentElement, box = document.getElementById('darkmode');
   var gespeichert = null;
-  try { gespeichert = localStorage.getItem('qonnectra-theme'); } catch (e) {}
+  try { gespeichert = localStorage.getItem('vitepress-theme-appearance') || localStorage.getItem('qonnectra-theme'); } catch (e) {}
+  if (gespeichert !== 'dark' && gespeichert !== 'light') gespeichert = null;
   var dunkel = gespeichert ? gespeichert === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   function setze(d) { root.setAttribute('data-theme', d ? 'dark' : 'light'); box.checked = d; }
   setze(dunkel);
   box.addEventListener('change', function () {
     setze(box.checked);
-    try { localStorage.setItem('qonnectra-theme', box.checked ? 'dark' : 'light'); } catch (e) {}
+    try { localStorage.setItem('qonnectra-theme', box.checked ? 'dark' : 'light'); localStorage.setItem('vitepress-theme-appearance', box.checked ? 'dark' : 'light'); } catch (e) {}
   });
 
   var form = document.getElementById('seitensuche'), feld = document.getElementById('suchfeld');
