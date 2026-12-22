@@ -212,6 +212,7 @@
     .price-group-head p { margin: 0; color: var(--c-muted); font-size: .97rem; }
     .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; align-items: stretch; }
     .pricing--4 { grid-template-columns: repeat(4, 1fr); }
+    .pricing--4 .plan .btn { padding-inline: 1rem; white-space: nowrap; }
     .pricing--2 { grid-template-columns: repeat(2, 1fr); max-width: 820px; }
     .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius); padding: 2.2rem 2rem; box-shadow: var(--shadow); transition: transform .35s ease, box-shadow .35s ease; }
     .plan:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
@@ -720,7 +721,7 @@
           <h3>Support</h3>
           <p>Die Stufen bauen aufeinander auf: Jede Stufe enthält alles aus der Stufe davor.</p>
         </div>
-        <div class="pricing">
+        <div class="pricing pricing--4">
           <article class="plan">
             <h4>Community-Support</h4>
             <p class="price">0 €</p>
