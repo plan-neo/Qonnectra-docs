@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Über uns | Qonnectra Netzdokumentation</title>
-  <meta name="description" content="Wie Qonnectra entstanden ist: aus dem Bedarf eines Breitbandzweckverbands in Schleswig-Holstein, entwickelt von plan[neo] GmbH und Geodock GmbH.">
+  <meta name="description" content="Wer hinter Qonnectra steht: plan[neo] GmbH, der Breitbandzweckverband der Ämter Dänischenhagen, Dänischer Wohld und Hüttener Berge und Geodock GmbH.">
   <meta property="og:title" content="Über uns | Qonnectra">
   <meta property="og:description" content="Wie Qonnectra entstanden ist und wer dahintersteht.">
   <meta property="og:locale" content="de_DE">
@@ -109,8 +109,8 @@
     .faq-item .answer { padding:0 2rem 1.5rem 0; color:var(--muted); }
     .faq-item .answer p:last-child { margin-bottom:0; }
     .eyebrow.rubric { display:inline-block; font-style:normal; font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:#fff; background:var(--brand); padding:.35rem .9rem; border-radius:999px; margin-bottom:1rem; }
-    .eyebrow.rubric + h1, .eyebrow.rubric + h2 { font-weight:600; position:relative; padding-bottom:.9rem; margin-bottom:1.1rem; }
-    .eyebrow.rubric + h1::after, .eyebrow.rubric + h2::after { content:""; position:absolute; left:0; bottom:0; width:56px; height:3px; border-radius:2px; background:var(--accent); }
+    .eyebrow.rubric + h1, .eyebrow.rubric + h2, h1.page-title { font-weight:600; position:relative; padding-bottom:.9rem; margin-bottom:1.1rem; }
+    .eyebrow.rubric + h1::after, .eyebrow.rubric + h2::after, h1.page-title::after { content:""; position:absolute; left:0; bottom:0; width:56px; height:3px; border-radius:2px; background:var(--accent); }
     /* Über uns */
     .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
     .timeline { list-style:none; margin:0; padding:0; border-left:1px solid var(--line); }
@@ -138,11 +138,10 @@
   <section id="ueber-uns" aria-labelledby="ueber-titel">
     <div class="container about-grid">
       <div class="reveal">
-        <span class="eyebrow rubric">Über uns</span>
-        <h1 id="ueber-titel">Entstanden aus Bedarf</h1>
-        <p>Der Breitbandzweckverband der Ämter Dänischenhagen, Dänischer Wohld und Hüttener Berge muss sein Glasfasernetz digital erfassen. Die Daten dazu liegen in zwei Planungsbüros, einem Baubüro und bei Tiefbauern. Eine Software, die Netzbetreiber frei nutzen können, gab es dafür nicht. Der Anspruch: Langfristig und nachhaltig, schnell und einfach, unabhängig und datenautonom. Gemeinsam mit dem Planungsbüro plan[neo] GmbH aus Kiel entstand die Idee einer offenen Lösung.</p>
+        <h1 id="ueber-titel" class="page-title">Über uns</h1>
+        <p>Die Idee zu diesem Projekt entstand bei der plan[neo] GmbH und dem Breitbandzweckverband der Ämter Dänischenhagen, Dänischer Wohld und Hüttener Berge aus Bedarfsüberlegungen heraus.</p>
         <p>Die Entwicklung erfolgte zusammen mit dem Geo-Software-Spezialisten Geodock GmbH aus Flensburg. Finanziell unterstützt wurde die Entwicklung aus dem Landesprogramm Offene Innovation der Staatskanzlei Schleswig-Holstein, begleitet vom DigitalHub.SH.</p>
-        <p>Unser Ziel: Verwaltungen und Netzbetreiber sollen ihre Infrastruktur selbst im Griff haben, unabhängig von einzelnen Softwareanbietern.</p>
+        <p>Unser Ziel: Verwaltungen und Netzbetreiber sollen ihre Infrastruktur selbst im Griff haben, unabhängig von einzelnen Software- und Datenplattformanbietern.</p>
       </div>
       <ol class="timeline reveal d1" aria-label="Projektverlauf">
         <li>
