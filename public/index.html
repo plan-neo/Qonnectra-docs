@@ -58,6 +58,7 @@
     .eyebrow { font-style: italic; color: var(--c-brand); font-size: .98rem; letter-spacing: .03em; margin-bottom: .75rem; display: block; }
     .lead { font-size: 1.2rem; color: var(--c-muted); max-width: 46rem; }
     .section-head { max-width: 46rem; margin-bottom: 3.5rem; }
+    .section-head:has(> .rubric) { max-width: none; }
     .section-head--center { margin-inline: auto; text-align: center; }
     .section-head--center .lead { margin-inline: auto; }
 
@@ -402,7 +403,7 @@
     <div class="container">
       <div class="reveal">
         <span class="eyebrow">Quelloffen · Lizenzfrei · Datenautonom</span>
-        <h1 id="hero-titel">Ihr Netz. Vollständig dokumentiert. <em>Jederzeit abrufbar.</em></h1>
+        <h1 id="hero-titel">Ihr Netz. Vollständig dokumentiert.<br><em>Jederzeit abrufbar.</em></h1>
         <p class="lead">Qonnectra erfasst Glasfaser- und kommunale Netze vom Netzknoten (PoP) bis zum Hausanschluss. Sie betreiben die Software auf eigenen Systemen, mit offenen Komponenten und ohne Lizenzgebühren.</p>
       </div>
       <aside class="hero-visual reveal reveal-delay-1" aria-label="Eckdaten">
